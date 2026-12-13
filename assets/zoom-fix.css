@@ -1,0 +1,5 @@
+html.medpodo-zoom-enabled .viewer-image, html.medpodo-zoom-enabled .activity-viewer-stage{overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+html.medpodo-zoom-enabled .viewer-image img, html.medpodo-zoom-enabled .activity-viewer-stage img{touch-action:none;-webkit-user-drag:none;will-change:transform;transform-origin:center center}
+html.medpodo-zoom-enabled .viewer-image.zoom img{width:100%;height:100%;max-width:none}
+html.medpodo-zoom-enabled img.medpodo-zoom-anim{transition:transform .22s ease}
+@media (prefers-reduced-motion:reduce){html.medpodo-zoom-enabled img.medpodo-zoom-anim{transition:none}}

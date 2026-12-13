@@ -1,0 +1,77 @@
+/* MedPodo photo viewer theme: match main app light navy/white/silver glass.
+   Loaded after zoom-fix.css; presentation only, no layout/behaviour changes. */
+.clinic-viewer, .activity-viewer {
+  --viewer-ink: #16304f;
+  --viewer-muted: #72829c;
+  --viewer-blue: #0969e8;
+  --viewer-line: #e4eaf2;
+  --viewer-glass: rgba(249, 252, 255, 0.88);
+  --viewer-glass-edge: rgba(255, 255, 255, 0.92);
+  color: var(--viewer-ink);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.95) 0%, rgba(232,242,254,.65) 42%, rgba(244,248,252,0) 78%),
+    linear-gradient(180deg, #f8fbff 0%, #eef5fc 52%, #e6eef7 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.clinic-viewer header, .activity-viewer header,
+.clinic-viewer footer, .activity-viewer footer {
+  background: var(--viewer-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 1px 0 var(--viewer-glass-edge) inset, 0 10px 30px rgba(16, 38, 79, 0.08);
+}
+.clinic-viewer header, .activity-viewer header { border-bottom: 1px solid var(--viewer-line); }
+.clinic-viewer footer, .activity-viewer footer { border-top: 1px solid var(--viewer-line); }
+.clinic-viewer button, .activity-viewer button {
+  color: var(--viewer-ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(238,246,255,.88));
+  border: 1px solid #d7e3f0;
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 6px 18px rgba(16,38,79,.10);
+  font-family: inherit;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.clinic-viewer button, .activity-viewer button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff, #e8f2fe);
+  border-color: #b9d0ec;
+}
+.clinic-viewer button, .activity-viewer button:active:not(:disabled) { transform: scale(.98); }
+.clinic-viewer button, .activity-viewer button:focus-visible {
+  outline: 3px solid rgba(9, 105, 232, .35);
+  outline-offset: 2px;
+}
+.clinic-viewer button, .activity-viewer button:disabled { opacity: .45; box-shadow: none; }
+/* Keep destructive actions clearly destructive on the light theme. */
+.clinic-viewer .danger {
+  color: #b52c3b;
+  background: linear-gradient(180deg, #fff7f7, #fff0f0);
+  border-color: #f2c7cd;
+}
+.clinic-viewer .viewer-prev,.clinic-viewer .viewer-next,.activity-viewer .activity-viewer-nav {
+  color: var(--viewer-ink);
+  background: rgba(249, 252, 255, .82);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(215, 227, 240, .95);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 10px 28px rgba(16,38,79,.16), 0 1px 0 rgba(255,255,255,.95) inset;
+}
+.clinic-viewer footer, .activity-viewer footer strong { color: var(--viewer-ink); }
+.clinic-viewer footer, .activity-viewer footer small { color: var(--viewer-muted); }
+.clinic-viewer .viewer-image,.activity-viewer .activity-viewer-stage {
+  background:
+    radial-gradient(90% 75% at 50% 45%, rgba(255,255,255,.72) 0%, rgba(238,246,255,.28) 55%, rgba(220,232,245,.10) 100%);
+}
+.clinic-viewer .viewer-image img,.activity-viewer .activity-viewer-stage img {
+  filter: drop-shadow(0 18px 38px rgba(16, 38, 79, .16));
+}
+@media (prefers-reduced-motion: reduce) {
+  .clinic-viewer button, .activity-viewer button { transition: none; }
+  .clinic-viewer button, .activity-viewer button:active:not(:disabled) { transform: none; }
+}
+
+.activity-viewer-header{background:rgba(249,252,255,.88);border-bottom:1px solid #e4eaf2;backdrop-filter:blur(18px) saturate(160%)}
+.activity-viewer button{color:#16304f}
+.activity-viewer .activity-viewer-count{color:#72829c}
