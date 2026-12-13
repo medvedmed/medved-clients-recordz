@@ -1,5 +1,19 @@
-html.medpodo-zoom-enabled .viewer-image, html.medpodo-zoom-enabled .activity-viewer-stage{overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
-html.medpodo-zoom-enabled .viewer-image img, html.medpodo-zoom-enabled .activity-viewer-stage img{touch-action:none;-webkit-user-drag:none;will-change:transform;transform-origin:center center}
+/* Pinch-zoom layer + gesture performance.
+   While gesturing: no backdrop blur, no drop-shadow filter, no transitions —
+   those repaint the whole viewer every frame on iPad Safari. */
+html.medpodo-zoom-enabled .viewer-image, html.medpodo-zoom-enabled .activity-viewer-stage{overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;contain:layout paint}
+html.medpodo-zoom-enabled .viewer-image img, html.medpodo-zoom-enabled .activity-viewer-stage img{touch-action:none;-webkit-user-drag:none;transform-origin:center center;backface-visibility:hidden}
 html.medpodo-zoom-enabled .viewer-image.zoom img{width:100%;height:100%;max-width:none}
 html.medpodo-zoom-enabled img.medpodo-zoom-anim{transition:transform .22s ease}
+html.medpodo-zoom-enabled .medpodo-gesturing header,
+html.medpodo-zoom-enabled .medpodo-gesturing footer,
+html.medpodo-zoom-enabled .medpodo-gesturing .viewer-prev,
+html.medpodo-zoom-enabled .medpodo-gesturing .viewer-next,
+html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-nav,
+html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-header{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:none!important;transition:none!important}
+html.medpodo-zoom-enabled .medpodo-gesturing .viewer-image img,
+html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-stage img{
+  filter:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){html.medpodo-zoom-enabled img.medpodo-zoom-anim{transition:none}}
