@@ -167,24 +167,58 @@
   .clinic input[type="date"] { font-size: 15px; padding-left: 8px; padding-right: 8px; }
 }
 
-/* 4) Main "Find a client" empty space: content was vertically centred
-      in a tall area. Pull it up, keep the same look. */
-.clinic .client-landing-main {
-  min-height: 0 !important;
-  justify-content: flex-start !important;
-  padding-top: clamp(28px, 7vh, 64px) !important;
-  padding-bottom: 32px !important;
-}
+/* 4) Landing spacing reverted 2026-12-14: search back in middle like before. */
 
-/* Actual container class in bundle (verified 2026-12-14) */
+/* Actual container class in bundle (verified 2026-12-14).
+   iOS date inputs have a large intrinsic width: the label is itself a grid,
+   so without a minmax(0,1fr) column inside the label too, the input forces
+   its track wider than the card and the two inputs overlap/overflow. */
 .clinic .activity-date-filter {
   display: grid !important;
   grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
   gap: 10px !important;
-}
-.clinic .activity-date-filter > * { min-width: 0 !important; }
-.clinic .activity-date-filter input {
-  width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
   box-sizing: border-box !important;
 }
-.clinic .activity-date-filter button { grid-column: 1 / -1; }
+.clinic .activity-date-filter > * { min-width: 0 !important; max-width: 100% !important; }
+.clinic .activity-date-filter label {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.clinic .activity-date-filter input[type="date"] {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 14px !important;
+  padding: 0 6px !important;
+  text-align: center;
+}
+.clinic .activity-date-filter input[type="date"]::-webkit-date-and-time-value {
+  text-align: center;
+  margin: 0;
+}
+.clinic .activity-date-filter button {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 480px) {
+  .clinic .activity-date-filter { gap: 8px !important; padding: 12px !important; }
+  .clinic .activity-date-filter input[type="date"] {
+    font-size: 13px !important;
+    padding: 0 4px !important;
+    min-height: 44px;
+  }
+}
+@media (max-width: 340px) {
+  .clinic .activity-date-filter { grid-template-columns: minmax(0,1fr) !important; }
+}

@@ -30,9 +30,22 @@
       for (var i = 0; i < btns.length; i++) {
         if (/^(Zoom|Fit)$/.test(btns[i].textContent.trim())) { btn = btns[i]; break; }
       }
+      // Uploaded-photos (activity) viewer ships without a Zoom button —
+      // add one beside Rotate, same behaviour as the client album viewer.
+      if (!btn && viewer.classList.contains('activity-viewer')) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'activity-viewer-zoom';
+        btn.textContent = 'Zoom';
+        btn.setAttribute('aria-label', 'Zoom photo');
+        viewer.appendChild(btn);
+        viewer.classList.add('medpodo-has-zoom-btn');
+      }
     }
     function rot() {
-      var m = /rotate-(90|180|270)/.exec(img.className);
+      // Activity viewer puts rotate-* on the .drive-image wrapper, not the img.
+      var wrap = img.closest ? img.closest('.drive-image') : null;
+      var m = /rotate-(90|180|270)/.exec(img.className + ' ' + (wrap ? wrap.className : ''));
       return m ? m[1] : 0;
     }
     function syncButton() {
@@ -142,8 +155,19 @@
       if (e.touches.length > 1 || scale > 1) { e.preventDefault(); e.stopPropagation(); }
     }, { passive: false, capture: true });
 
-    new MutationObserver(function () { reset(false); })
-      .observe(img, { attributes: true, attributeFilter: ['src'] });
+    var srcObserver = new MutationObserver(function () { reset(false); });
+    srcObserver.observe(img, { attributes: true, attributeFilter: ['src'] });
+    // Navigating in the activity viewer can swap the <img> node entirely
+    // (preview -> original); follow the new node instead of the detached one.
+    new MutationObserver(function () {
+      var cur = container.querySelector('img');
+      if (cur && cur !== img) {
+        img = cur;
+        srcObserver.disconnect();
+        srcObserver.observe(img, { attributes: true, attributeFilter: ['src'] });
+        reset(false);
+      }
+    }).observe(container, { childList: true, subtree: true });
 
     apply(false);
   }
@@ -168,7 +192,10 @@
         var n = added[j];
         if (n.nodeType === 1 &&
             (n.matches('.clinic-viewer,.activity-viewer,.viewer-image,.activity-viewer-stage') ||
-             n.querySelector('.viewer-image,.activity-viewer-stage'))) {
+             n.querySelector('.viewer-image,.activity-viewer-stage') ||
+             // Activity viewer loads its <img> async, after the stage exists;
+             // without this the pinch handler never attaches there.
+             (n.closest && n.closest('.viewer-image,.activity-viewer-stage')))) {
           queueScan();
           return;
         }

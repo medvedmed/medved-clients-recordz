@@ -10,10 +10,18 @@ html.medpodo-zoom-enabled .medpodo-gesturing footer,
 html.medpodo-zoom-enabled .medpodo-gesturing .viewer-prev,
 html.medpodo-zoom-enabled .medpodo-gesturing .viewer-next,
 html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-nav,
+html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-rotate,
+html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-zoom,
 html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-header{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   box-shadow:none!important;transition:none!important}
 html.medpodo-zoom-enabled .medpodo-gesturing .viewer-image img,
 html.medpodo-zoom-enabled .medpodo-gesturing .activity-viewer-stage img{
   filter:none!important;transition:none!important}
+/* Uploaded-photos viewer Zoom/Fit button (injected by zoom-fix.js beside
+   Rotate; mirrors .activity-viewer-rotate, theme-fix.css recolours it). */
+html.medpodo-zoom-enabled .activity-viewer-zoom{z-index:3;bottom:max(20px,env(safe-area-inset-bottom));color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:#172235d9;border:1px solid #ffffff35;border-radius:999px;justify-content:center;align-items:center;min-height:44px;min-width:84px;padding:0 16px;font:600 13px/1 system-ui,-apple-system,sans-serif;display:flex;position:absolute;left:50%;transform:translateX(6px)}
+html.medpodo-zoom-enabled .medpodo-has-zoom-btn .activity-viewer-rotate{transform:translateX(calc(-100% - 6px))}
+html.medpodo-zoom-enabled .activity-viewer .activity-viewer-zoom:active{transform:translateX(6px) scale(.98)}
+html.medpodo-zoom-enabled .medpodo-has-zoom-btn .activity-viewer-rotate:active{transform:translateX(calc(-100% - 6px)) scale(.98)}
 @media (prefers-reduced-motion:reduce){html.medpodo-zoom-enabled img.medpodo-zoom-anim{transition:none}}
