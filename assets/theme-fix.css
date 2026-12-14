@@ -112,3 +112,79 @@
   .clinic .breadcrumbs{display:none}
   .clinic .action-toolbar button{font-size:12px;padding:8px 6px}
 }
+/* Prepared patch — append to assets/theme-fix.css (or load after it), bump ?v=6 to ?v=7.
+   Fixes Mohamed's 2026-12-14 screenshots. Presentation only. */
+
+/* 1) Viewer names/titles: original bundle text is white (dark viewer);
+      light theme changed bg but not title. Force navy ink everywhere in headers. */
+.clinic-viewer header, .clinic-viewer header *,
+.activity-viewer header, .activity-viewer header *,
+.activity-viewer-header, .activity-viewer-header * {
+  color: #16304f !important;
+}
+.clinic-viewer header small, .activity-viewer header small,
+.activity-viewer-header small,
+.clinic-viewer .activity-viewer-count, .activity-viewer .activity-viewer-count {
+  color: #4c6076 !important; /* darker muted, readable on glass */
+}
+.clinic-viewer footer, .clinic-viewer footer *,
+.activity-viewer footer, .activity-viewer footer * { color: #16304f !important; }
+.clinic-viewer footer small, .activity-viewer footer small { color: #4c6076 !important; }
+.clinic-viewer .danger, .clinic-viewer footer .danger { color: #b52c3b !important; }
+
+/* 2) Viewer controls (Rotate/Zoom/Client card/Select/Delete/arrows/close):
+      solid white, navy text, stronger border — no washed-out glass text. */
+.clinic-viewer button, .activity-viewer button {
+  color: #16304f !important;
+  background: rgba(255,255,255,.97) !important;
+  border: 1px solid #b9cadd !important;
+  opacity: 1 !important;
+}
+.clinic-viewer button:disabled, .activity-viewer button:disabled { opacity: .55 !important; }
+.clinic-viewer .danger {
+  color: #b52c3b !important;
+  background: #fff5f5 !important;
+  border-color: #e5a9b2 !important;
+}
+
+/* 3) Uploaded-photos date range: inputs overlapped on phone.
+      Two equal columns that can shrink; stack on very narrow screens. */
+.clinic input[type="date"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #16304f;
+}
+.clinic .date-range, .clinic .activity-date-range, .clinic .photo-date-range {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 10px;
+}
+.clinic .date-range > *, .clinic .activity-date-range > *,
+.clinic .photo-date-range > * { min-width: 0; }
+@media (max-width: 480px) {
+  .clinic input[type="date"] { font-size: 15px; padding-left: 8px; padding-right: 8px; }
+}
+
+/* 4) Main "Find a client" empty space: content was vertically centred
+      in a tall area. Pull it up, keep the same look. */
+.clinic .client-landing-main {
+  min-height: 0 !important;
+  justify-content: flex-start !important;
+  padding-top: clamp(28px, 7vh, 64px) !important;
+  padding-bottom: 32px !important;
+}
+
+/* Actual container class in bundle (verified 2026-12-14) */
+.clinic .activity-date-filter {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  gap: 10px !important;
+}
+.clinic .activity-date-filter > * { min-width: 0 !important; }
+.clinic .activity-date-filter input {
+  width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.clinic .activity-date-filter button { grid-column: 1 / -1; }
